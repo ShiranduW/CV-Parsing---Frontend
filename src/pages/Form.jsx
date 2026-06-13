@@ -41,25 +41,25 @@ function Form() {
   const handleSubmit = async (e) => {
   e.preventDefault()
 
-  // Create a new FormData object to send the form data to the backend.
-  const data = new FormData()
-  data.append('name', formData.name)
-  data.append('email', formData.email)
-  data.append('phone', formData.phone)
-  data.append('cv', cvFile)
+    // Create a new FormData object to send the form data to the backend.
+    const data = new FormData()
+    data.append('name', formData.name)
+    data.append('email', formData.email)
+    data.append('phone', formData.phone)
+    data.append('cv', cvFile)
 
-  // After the form is submitted, send the data to the backend as a POST request.
-  // Use the fetch API to send the request to the backend.
-  const res = await fetch('http://localhost:5000/api/submit', {
-    method: 'POST',
-    // Send the form data as the request body.
-    body: data
-  })
+    // After the form is submitted, send the data to the backend as a POST request.
+    // Use the fetch API to send the request to the backend.
+    const res = await fetch('http://localhost:5000/api/submit', {
+      method: 'POST',
+      // Send the form data as the request body.
+      body: data
+    })
 
-  // result is a JSON object that contains the response from the backend.
-  const result = await res.json()
-  console.log(result) // should show first 300 chars of your CV
-}
+    // result is a JSON object that contains the response from the backend.
+    const result = await res.json()
+    console.log(result) // should show first 300 chars of your CV
+  }
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100">
@@ -124,6 +124,16 @@ function Form() {
           Submit
         </Button>
         </div>
+
+          <div> 
+            <Button 
+            type="button"
+            variant="outline"
+          >
+            Search Candidates
+          </Button>
+          </div>
+        
         
       </form>
     </div>

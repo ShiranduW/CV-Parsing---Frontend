@@ -1,9 +1,10 @@
 import Form from './pages/Form.jsx'
+import Search from './pages/SEarch.jsx'
 
 function App() {
     return (
         <div>
-            <Form/>
+            <Search/>
         </div>
     )
 }
