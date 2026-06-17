@@ -1,8 +1,12 @@
 import { Button } from "../components/ui/button.jsx";
 import { Input } from "../components/ui/input.jsx";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Search() {
+  // Navigate to the form page.
+  const navigate = useNavigate();
+
   const [candidates, setCandidates] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -93,6 +97,13 @@ function Search() {
 
           {/* loading state */}
           {loading && <p className="text-center text-gray-500">Searching...</p>}
+        </div>
+        <div>
+          <button 
+          className="flex items-center gap-1 text-sm text-blue-500 hover:text-blue-700"         
+          onClick={() => navigate("/")}>
+            ← Back to Application Form
+          </button>
         </div>
       </div>
     </div>
